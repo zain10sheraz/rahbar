@@ -41,14 +41,31 @@ class ChromaRetriever:
         return self._version
 
     def retrieve(self, question: str, k: int) -> list[Passage]:
+        return self.retrieve_ex(question, k)[0]
+
+    def retrieve_ex(self, question: str, k: int) -> tuple[list[Passage], dict]:
+        """Like retrieve(), plus facts the trace records: filters, timings, collection and embedding versions."""
+        t0 = time.perf_counter()
         query_vector = self._embed_query(question)
+        embed_ms = (time.perf_counter() - t0) * 1000
         collection = self.client.get_collection(self.settings.collection)
+        cmeta = collection.metadata or {}
+        where = {"superseded": False}
+        info = {
+            "embed_ms": round(embed_ms, 1),
+            "filters": where,
+            "collection": self.settings.collection,
+            "collection_version": str(cmeta.get("index_version", "")),
+            "embedding_model": self.settings.embed_model,
+            "collection_embed_model": str(cmeta.get("embed_model", "")),
+            "reranker": "none",
+        }
 
         # Query top k, filtering out superseded policies
         results = collection.query(
             query_embeddings=[query_vector],
             n_results=k,
-            where={"superseded": False},
+            where=where,
         )
 
         passages: list[Passage] = []
@@ -68,7 +85,9 @@ class ChromaRetriever:
                     section=str(meta.get("section", "unknown")),
                     page=int(meta["page"]) if meta.get("page") is not None else None,
                     score=round(similarity, 4),
+                    doc_id=str(meta.get("doc_id", meta.get("source", ""))),
+                    doc_version=str(meta.get("doc_version", "")),
                 )
             )
 
-        return passages
+        return passages, info
