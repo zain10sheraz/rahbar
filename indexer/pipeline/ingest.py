@@ -29,7 +29,6 @@ from pathlib import Path
 from typing import Any
 
 from .config import IndexerSettings, get_settings
-from .models import Chunk
 from .run import _front_matter, log
 from .verify import DocInfo, VerifyResult, verify
 
@@ -78,7 +77,7 @@ def discover_inbox(corpus_dir: str) -> list[dict]:
         for e in json.loads(index.read_text(encoding="utf-8")):
             indexed[e["file"]] = e
     for path in sorted(root.glob("*")):
-        if path.suffix.lower() not in SUPPORTED or path.name.lower().startswith("readme"):
+        if path.suffix.lower() not in SUPPORTED or path.name.lower().startswith(("readme", "planted")):
             continue
         meta = _front_matter(path) if path.suffix.lower() == ".md" else {}
         e = indexed.get(path.name, {})
@@ -188,6 +187,7 @@ def run_ingest(
         if old and old["sha256"] == info.sha256 and old.get("chunks", 0) > 0 and old.get("embed_model") == settings.embed_model:
             stats["skipped_unchanged"] += 1
             actions[name] = "skipped (unchanged)"
+            old["superseded_by"] = rep.superseded_by  # remember which version replaced it (needed by restore)
             if bool(old.get("superseded")) != is_super:  # flag flip only: no embedding
                 set_superseded(col(), name, is_super)
                 old["superseded"] = is_super

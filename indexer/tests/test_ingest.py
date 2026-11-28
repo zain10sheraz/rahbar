@@ -104,7 +104,7 @@ def test_near_duplicate_and_recency():
     c = DocInfo(source="copy.md", text=GOOD + " ", sha256="3", doc_version="2026", page_count=1, title="Other")
     d = DocInfo(source="orig.md", text=GOOD, sha256="4", doc_version="2026", page_count=1, title="Another")
     rep = verify([d, c], embed_fn=fake_embed, near_dup_threshold=0.99).by_source()
-    assert "near-duplicate of orig.md" in rep["copy.md"].checks["uniqueness"].reason
+    assert "near-duplicate of copy.md" in rep["orig.md"].checks["uniqueness"].reason  # first by name is kept
 
 
 def test_family_key_ignores_versions():
@@ -166,3 +166,18 @@ def test_quarantine_moves_file_and_never_indexes(tmp_path):
     rep = run_ingest(s, client, fake_embed, data)
     assert (data.root / "quarantine" / "bad.md").exists()
     assert count_by_doc(client.cols["c"], "bad.md") == 0 and rep["stats"]["quarantined"] == 1
+
+
+def test_batch_b_verdicts_match_the_planted_problems(tmp_path):
+    """Regression: the original (not the -copy) is kept, and a metadata-less near-copy cannot knock out the original."""
+    batch = Path(__file__).resolve().parents[2] / "corpus" / "batch_b"
+    _, s, client, data = make(tmp_path)
+    s = IndexerSettings(**{**s.__dict__, "corpus_dir": str(batch), "chunk_size": 120})
+    verdicts = {d["source"]: d["verdict"] for d in run_ingest(s, client, fake_embed, data)["documents"]}
+    assert verdicts["library-borrowing-policy-2026.md"] == "indexed"
+    assert verdicts["library-borrowing-policy-2026-copy.md"] == "quarantined"
+    assert verdicts["untitled-circular.md"] == "quarantined"
+    assert verdicts["plagiarism-policy-2026.md"] == "quarantined"
+    assert verdicts["corrupt-notes-2026.pdf"] == "quarantined"
+    assert verdicts["grading-update-circular-2026.md"] == "indexed"
+    assert "PLANTED.md" not in verdicts

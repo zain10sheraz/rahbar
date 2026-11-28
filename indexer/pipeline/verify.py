@@ -104,6 +104,11 @@ def scan_injection(text: str) -> list[str]:
     return [m.group(0) for pat in INJECTION_PATTERNS for m in [pat.search(text)] if m]
 
 
+def _keep_order(d: DocInfo) -> tuple[int, str]:
+    """Which copy of a duplicate is kept: the one with the shortest file name (so `x.md` beats `x-copy.md`)."""
+    return (len(d.source), d.source)
+
+
 def check_quality(info: DocInfo) -> Check:
     if info.extraction_error:
         return Check(False, f"extraction failed: {info.extraction_error}")
@@ -168,7 +173,7 @@ def verify(
 
     # ---- uniqueness: exact duplicates by hash ----
     first_by_hash: dict[str, str] = {}
-    for d in sorted(docs, key=lambda x: x.source):
+    for d in sorted(docs, key=_keep_order):
         rep = reports[d.source]
         other = first_by_hash.get(d.sha256) or known_hashes.get(d.sha256)
         if other and other != d.source:
@@ -177,8 +182,9 @@ def verify(
             first_by_hash.setdefault(d.sha256, d.source)
 
     # ---- uniqueness: near-duplicates by embedding similarity ----
-    candidates = [d for d in sorted(docs, key=lambda x: x.source)
-                  if "uniqueness" not in reports[d.source].checks and reports[d.source].checks["quality"].passed]
+    candidates = [d for d in sorted(docs, key=_keep_order)
+                  if "uniqueness" not in reports[d.source].checks
+                  and reports[d.source].checks["quality"].passed and reports[d.source].checks["completeness"].passed]
     if embed_fn and len(candidates) > 1:
         vecs = embed_fn([d.text[:3000] for d in candidates])
         kept: list[tuple[DocInfo, list[float]]] = []
