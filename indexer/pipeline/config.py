@@ -16,6 +16,8 @@ class IndexerSettings:
     chunk_size: int
     chunk_overlap: int
     ollama_url: str
+    data_dir: str = "/data"   # PVC: lake/, quarantine/, archive/, reports/, ledger.json
+    near_dup_threshold: float = 0.97
 
 
 def get_settings() -> IndexerSettings:
@@ -28,4 +30,6 @@ def get_settings() -> IndexerSettings:
         chunk_size=int(os.environ.get("CHUNK_SIZE", 400)),
         chunk_overlap=int(os.environ.get("CHUNK_OVERLAP", 50)),
         ollama_url=os.environ.get("OLLAMA_URL", "http://host.minikube.internal:11434"),
+        data_dir=os.environ.get("DATA_DIR", "/data"),
+        near_dup_threshold=float(os.environ.get("NEAR_DUP_THRESHOLD", 0.97)),
     )
