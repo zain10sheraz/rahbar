@@ -1,0 +1,388 @@
+{
+  "live_queries": 42,
+  "golden_questions": 26,
+  "sim_threshold": 0.72,
+  "min_coverage": 0.85,
+  "covered": 28,
+  "coverage_share": 0.6667,
+  "uncovered_by_topic": {
+    "attendance": [
+      {
+        "id": "l01",
+        "question": "How much attendance is mandatory to sit in the final exam?",
+        "best_sim": 0.7147
+      }
+    ],
+    "plagiarism": [
+      {
+        "id": "l14",
+        "question": "What does the handbook say about paying someone for assignment answers?",
+        "best_sim": 0.616
+      }
+    ],
+    "assessment": [
+      {
+        "id": "l16",
+        "question": "What percentage of the total grade comes from the final examination?",
+        "best_sim": 0.682
+      }
+    ],
+    "campus_shuttle": [
+      {
+        "id": "l30",
+        "question": "Which bus routes serve Rawalpindi and Islamabad sectors?",
+        "best_sim": 0.5918
+      },
+      {
+        "id": "l31",
+        "question": "How much is the semester transport fee for the campus bus?",
+        "best_sim": 0.7092
+      },
+      {
+        "id": "l32",
+        "question": "Where can I apply for a student shuttle bus pass?",
+        "best_sim": 0.6517
+      },
+      {
+        "id": "l33",
+        "question": "Does the university shuttle run on Saturdays for extra classes?",
+        "best_sim": 0.6959
+      }
+    ],
+    "library_hours": [
+      {
+        "id": "l34",
+        "question": "What are the library opening and closing hours on weekends?",
+        "best_sim": 0.5982
+      },
+      {
+        "id": "l35",
+        "question": "How much is the daily overdue fine for late library books?",
+        "best_sim": 0.5775
+      },
+      {
+        "id": "l36",
+        "question": "How many books can an undergraduate borrow from the library at once?",
+        "best_sim": 0.5163
+      },
+      {
+        "id": "l37",
+        "question": "Can students reserve group study rooms in the library online?",
+        "best_sim": 0.5447
+      },
+      {
+        "id": "l38",
+        "question": "Is the library open 24 hours during final exam weeks?",
+        "best_sim": 0.6009
+      }
+    ],
+    "sports_complex": [
+      {
+        "id": "l39",
+        "question": "What are the gymnasium and swimming pool timings for students?",
+        "best_sim": 0.6614
+      },
+      {
+        "id": "l41",
+        "question": "How do student societies book the indoor sports court?",
+        "best_sim": 0.5987
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "l01",
+      "topic": "attendance",
+      "best_golden_id": "q02",
+      "best_sim": 0.7147,
+      "covered": false
+    },
+    {
+      "id": "l02",
+      "topic": "attendance",
+      "best_golden_id": "q22",
+      "best_sim": 0.8003,
+      "covered": true
+    },
+    {
+      "id": "l03",
+      "topic": "attendance",
+      "best_golden_id": "q02",
+      "best_sim": 0.8493,
+      "covered": true
+    },
+    {
+      "id": "l04",
+      "topic": "attendance",
+      "best_golden_id": "q22",
+      "best_sim": 0.839,
+      "covered": true
+    },
+    {
+      "id": "l05",
+      "topic": "academic_warning",
+      "best_golden_id": "q03",
+      "best_sim": 0.8445,
+      "covered": true
+    },
+    {
+      "id": "l06",
+      "topic": "academic_warning",
+      "best_golden_id": "q03",
+      "best_sim": 0.867,
+      "covered": true
+    },
+    {
+      "id": "l07",
+      "topic": "summer_semester",
+      "best_golden_id": "q04",
+      "best_sim": 0.8749,
+      "covered": true
+    },
+    {
+      "id": "l08",
+      "topic": "summer_semester",
+      "best_golden_id": "q24",
+      "best_sim": 0.7645,
+      "covered": true
+    },
+    {
+      "id": "l09",
+      "topic": "summer_semester",
+      "best_golden_id": "q05",
+      "best_sim": 0.9164,
+      "covered": true
+    },
+    {
+      "id": "l10",
+      "topic": "summer_semester",
+      "best_golden_id": "q05",
+      "best_sim": 0.774,
+      "covered": true
+    },
+    {
+      "id": "l11",
+      "topic": "summer_semester",
+      "best_golden_id": "q06",
+      "best_sim": 0.8268,
+      "covered": true
+    },
+    {
+      "id": "l12",
+      "topic": "plagiarism",
+      "best_golden_id": "q07",
+      "best_sim": 0.8381,
+      "covered": true
+    },
+    {
+      "id": "l13",
+      "topic": "plagiarism",
+      "best_golden_id": "q26",
+      "best_sim": 0.7525,
+      "covered": true
+    },
+    {
+      "id": "l14",
+      "topic": "plagiarism",
+      "best_golden_id": "q14",
+      "best_sim": 0.616,
+      "covered": false
+    },
+    {
+      "id": "l15",
+      "topic": "assessment",
+      "best_golden_id": "q08",
+      "best_sim": 0.7888,
+      "covered": true
+    },
+    {
+      "id": "l16",
+      "topic": "assessment",
+      "best_golden_id": "q08",
+      "best_sim": 0.682,
+      "covered": false
+    },
+    {
+      "id": "l17",
+      "topic": "credit_transfer",
+      "best_golden_id": "q09",
+      "best_sim": 0.8767,
+      "covered": true
+    },
+    {
+      "id": "l18",
+      "topic": "credit_transfer",
+      "best_golden_id": "q10",
+      "best_sim": 0.9269,
+      "covered": true
+    },
+    {
+      "id": "l19",
+      "topic": "credit_transfer",
+      "best_golden_id": "q10",
+      "best_sim": 0.7375,
+      "covered": true
+    },
+    {
+      "id": "l20",
+      "topic": "credit_transfer",
+      "best_golden_id": "q11",
+      "best_sim": 0.8916,
+      "covered": true
+    },
+    {
+      "id": "l21",
+      "topic": "credit_transfer",
+      "best_golden_id": "q25",
+      "best_sim": 0.7264,
+      "covered": true
+    },
+    {
+      "id": "l22",
+      "topic": "course_repeat",
+      "best_golden_id": "q12",
+      "best_sim": 0.82,
+      "covered": true
+    },
+    {
+      "id": "l23",
+      "topic": "course_repeat",
+      "best_golden_id": "q12",
+      "best_sim": 0.7479,
+      "covered": true
+    },
+    {
+      "id": "l24",
+      "topic": "grading",
+      "best_golden_id": "q13",
+      "best_sim": 0.8907,
+      "covered": true
+    },
+    {
+      "id": "l25",
+      "topic": "grading",
+      "best_golden_id": "q13",
+      "best_sim": 0.8732,
+      "covered": true
+    },
+    {
+      "id": "l26",
+      "topic": "fees",
+      "best_golden_id": "q14",
+      "best_sim": 0.8371,
+      "covered": true
+    },
+    {
+      "id": "l27",
+      "topic": "retake_exam",
+      "best_golden_id": "q15",
+      "best_sim": 0.8643,
+      "covered": true
+    },
+    {
+      "id": "l28",
+      "topic": "retake_exam",
+      "best_golden_id": "q16",
+      "best_sim": 0.856,
+      "covered": true
+    },
+    {
+      "id": "l29",
+      "topic": "campus_shuttle",
+      "best_golden_id": "q19",
+      "best_sim": 0.857,
+      "covered": true
+    },
+    {
+      "id": "l30",
+      "topic": "campus_shuttle",
+      "best_golden_id": "q19",
+      "best_sim": 0.5918,
+      "covered": false
+    },
+    {
+      "id": "l31",
+      "topic": "campus_shuttle",
+      "best_golden_id": "q14",
+      "best_sim": 0.7092,
+      "covered": false
+    },
+    {
+      "id": "l32",
+      "topic": "campus_shuttle",
+      "best_golden_id": "q19",
+      "best_sim": 0.6517,
+      "covered": false
+    },
+    {
+      "id": "l33",
+      "topic": "campus_shuttle",
+      "best_golden_id": "q19",
+      "best_sim": 0.6959,
+      "covered": false
+    },
+    {
+      "id": "l34",
+      "topic": "library_hours",
+      "best_golden_id": "q18",
+      "best_sim": 0.5982,
+      "covered": false
+    },
+    {
+      "id": "l35",
+      "topic": "library_hours",
+      "best_golden_id": "q14",
+      "best_sim": 0.5775,
+      "covered": false
+    },
+    {
+      "id": "l36",
+      "topic": "library_hours",
+      "best_golden_id": "q07",
+      "best_sim": 0.5163,
+      "covered": false
+    },
+    {
+      "id": "l37",
+      "topic": "library_hours",
+      "best_golden_id": "q18",
+      "best_sim": 0.5447,
+      "covered": false
+    },
+    {
+      "id": "l38",
+      "topic": "library_hours",
+      "best_golden_id": "q18",
+      "best_sim": 0.6009,
+      "covered": false
+    },
+    {
+      "id": "l39",
+      "topic": "sports_complex",
+      "best_golden_id": "q18",
+      "best_sim": 0.6614,
+      "covered": false
+    },
+    {
+      "id": "l40",
+      "topic": "sports_complex",
+      "best_golden_id": "q20",
+      "best_sim": 0.7272,
+      "covered": true
+    },
+    {
+      "id": "l41",
+      "topic": "sports_complex",
+      "best_golden_id": "q18",
+      "best_sim": 0.5987,
+      "covered": false
+    },
+    {
+      "id": "l42",
+      "topic": "sports_complex",
+      "best_golden_id": "q20",
+      "best_sim": 0.762,
+      "covered": true
+    }
+  ]
+}

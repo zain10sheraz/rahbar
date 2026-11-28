@@ -1,0 +1,42 @@
+{"id": "l01", "topic": "attendance", "question": "How much attendance is mandatory to sit in the final exam?"}
+{"id": "l02", "topic": "attendance", "question": "Can the HoD excuse up to 20 percent absence for illness?"}
+{"id": "l03", "topic": "attendance", "question": "What is the penalty if my attendance falls short in a course?"}
+{"id": "l04", "topic": "attendance", "question": "Am I allowed to take the final exam if I miss 25 percent of classes?"}
+{"id": "l05", "topic": "academic_warning", "question": "What CGPA do I need to clear my academic warning?"}
+{"id": "l06", "topic": "academic_warning", "question": "Does a 2.00 CGPA reset my first academic warning?"}
+{"id": "l07", "topic": "summer_semester", "question": "How many weeks long is the summer semester?"}
+{"id": "l08", "topic": "summer_semester", "question": "Can I take a brand new course during the summer term?"}
+{"id": "l09", "topic": "summer_semester", "question": "If I drop a summer course, will my fee be refunded?"}
+{"id": "l10", "topic": "summer_semester", "question": "Can I carry forward summer tuition fees to the fall semester?"}
+{"id": "l11", "topic": "summer_semester", "question": "Are financial aid or scholarships offered in summer?"}
+{"id": "l12", "topic": "plagiarism", "question": "What counts as plagiarism in university regulations?"}
+{"id": "l13", "topic": "plagiarism", "question": "Is fabricating lab data considered academic dishonesty?"}
+{"id": "l14", "topic": "plagiarism", "question": "What does the handbook say about paying someone for assignment answers?"}
+{"id": "l15", "topic": "assessment", "question": "How is the final grade split between semester work and final exam?"}
+{"id": "l16", "topic": "assessment", "question": "What percentage of the total grade comes from the final examination?"}
+{"id": "l17", "topic": "credit_transfer", "question": "Who gives the final approval for course credit exemption?"}
+{"id": "l18", "topic": "credit_transfer", "question": "What minimum grade is needed to transfer credits from a prior admission?"}
+{"id": "l19", "topic": "credit_transfer", "question": "How old can credits be for transfer eligibility?"}
+{"id": "l20", "topic": "credit_transfer", "question": "Will my old CGPA transfer when I transfer credits?"}
+{"id": "l21", "topic": "credit_transfer", "question": "Who must approve a campus-to-campus student transfer?"}
+{"id": "l22", "topic": "course_repeat", "question": "When repeating a course, does the latest grade replace the old one in CGPA?"}
+{"id": "l23", "topic": "course_repeat", "question": "If I score lower on a repeat attempt, which grade is counted?"}
+{"id": "l24", "topic": "grading", "question": "What grade points correspond to A and A- in MS programs?"}
+{"id": "l25", "topic": "grading", "question": "What are the grade points for a B- in MBA courses?"}
+{"id": "l26", "topic": "fees", "question": "How many weeks before classes start is the semester fee due?"}
+{"id": "l27", "topic": "retake_exam", "question": "Can I apply for a retake exam if I miss an exam due to illness?"}
+{"id": "l28", "topic": "retake_exam", "question": "What proof do I need for a retake exam due to a sibling's wedding?"}
+{"id": "l29", "topic": "campus_shuttle", "question": "What are the morning pickup timings for the university shuttle bus?"}
+{"id": "l30", "topic": "campus_shuttle", "question": "Which bus routes serve Rawalpindi and Islamabad sectors?"}
+{"id": "l31", "topic": "campus_shuttle", "question": "How much is the semester transport fee for the campus bus?"}
+{"id": "l32", "topic": "campus_shuttle", "question": "Where can I apply for a student shuttle bus pass?"}
+{"id": "l33", "topic": "campus_shuttle", "question": "Does the university shuttle run on Saturdays for extra classes?"}
+{"id": "l34", "topic": "library_hours", "question": "What are the library opening and closing hours on weekends?"}
+{"id": "l35", "topic": "library_hours", "question": "How much is the daily overdue fine for late library books?"}
+{"id": "l36", "topic": "library_hours", "question": "How many books can an undergraduate borrow from the library at once?"}
+{"id": "l37", "topic": "library_hours", "question": "Can students reserve group study rooms in the library online?"}
+{"id": "l38", "topic": "library_hours", "question": "Is the library open 24 hours during final exam weeks?"}
+{"id": "l39", "topic": "sports_complex", "question": "What are the gymnasium and swimming pool timings for students?"}
+{"id": "l40", "topic": "sports_complex", "question": "Is there a separate membership fee to use the campus fitness center?"}
+{"id": "l41", "topic": "sports_complex", "question": "How do student societies book the indoor sports court?"}
+{"id": "l42", "topic": "sports_complex", "question": "Are alumni allowed to access the campus swimming pool on weekends?"}

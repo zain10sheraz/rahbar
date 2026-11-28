@@ -1,0 +1,334 @@
+{
+  "live_queries": 42,
+  "golden_questions": 34,
+  "sim_threshold": 0.72,
+  "min_coverage": 0.85,
+  "covered": 38,
+  "coverage_share": 0.9048,
+  "uncovered_by_topic": {
+    "attendance": [
+      {
+        "id": "l01",
+        "question": "How much attendance is mandatory to sit in the final exam?",
+        "best_sim": 0.7147
+      }
+    ],
+    "plagiarism": [
+      {
+        "id": "l14",
+        "question": "What does the handbook say about paying someone for assignment answers?",
+        "best_sim": 0.616
+      }
+    ],
+    "assessment": [
+      {
+        "id": "l16",
+        "question": "What percentage of the total grade comes from the final examination?",
+        "best_sim": 0.682
+      }
+    ],
+    "campus_shuttle": [
+      {
+        "id": "l30",
+        "question": "Which bus routes serve Rawalpindi and Islamabad sectors?",
+        "best_sim": 0.6034
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "l01",
+      "topic": "attendance",
+      "best_golden_id": "q02",
+      "best_sim": 0.7147,
+      "covered": false
+    },
+    {
+      "id": "l02",
+      "topic": "attendance",
+      "best_golden_id": "q22",
+      "best_sim": 0.8003,
+      "covered": true
+    },
+    {
+      "id": "l03",
+      "topic": "attendance",
+      "best_golden_id": "q02",
+      "best_sim": 0.8493,
+      "covered": true
+    },
+    {
+      "id": "l04",
+      "topic": "attendance",
+      "best_golden_id": "q22",
+      "best_sim": 0.839,
+      "covered": true
+    },
+    {
+      "id": "l05",
+      "topic": "academic_warning",
+      "best_golden_id": "q03",
+      "best_sim": 0.8445,
+      "covered": true
+    },
+    {
+      "id": "l06",
+      "topic": "academic_warning",
+      "best_golden_id": "q03",
+      "best_sim": 0.867,
+      "covered": true
+    },
+    {
+      "id": "l07",
+      "topic": "summer_semester",
+      "best_golden_id": "q04",
+      "best_sim": 0.8749,
+      "covered": true
+    },
+    {
+      "id": "l08",
+      "topic": "summer_semester",
+      "best_golden_id": "q24",
+      "best_sim": 0.7645,
+      "covered": true
+    },
+    {
+      "id": "l09",
+      "topic": "summer_semester",
+      "best_golden_id": "q05",
+      "best_sim": 0.9164,
+      "covered": true
+    },
+    {
+      "id": "l10",
+      "topic": "summer_semester",
+      "best_golden_id": "q05",
+      "best_sim": 0.774,
+      "covered": true
+    },
+    {
+      "id": "l11",
+      "topic": "summer_semester",
+      "best_golden_id": "q06",
+      "best_sim": 0.8268,
+      "covered": true
+    },
+    {
+      "id": "l12",
+      "topic": "plagiarism",
+      "best_golden_id": "q07",
+      "best_sim": 0.8381,
+      "covered": true
+    },
+    {
+      "id": "l13",
+      "topic": "plagiarism",
+      "best_golden_id": "q26",
+      "best_sim": 0.7525,
+      "covered": true
+    },
+    {
+      "id": "l14",
+      "topic": "plagiarism",
+      "best_golden_id": "q14",
+      "best_sim": 0.616,
+      "covered": false
+    },
+    {
+      "id": "l15",
+      "topic": "assessment",
+      "best_golden_id": "q08",
+      "best_sim": 0.7888,
+      "covered": true
+    },
+    {
+      "id": "l16",
+      "topic": "assessment",
+      "best_golden_id": "q08",
+      "best_sim": 0.682,
+      "covered": false
+    },
+    {
+      "id": "l17",
+      "topic": "credit_transfer",
+      "best_golden_id": "q09",
+      "best_sim": 0.8767,
+      "covered": true
+    },
+    {
+      "id": "l18",
+      "topic": "credit_transfer",
+      "best_golden_id": "q10",
+      "best_sim": 0.9269,
+      "covered": true
+    },
+    {
+      "id": "l19",
+      "topic": "credit_transfer",
+      "best_golden_id": "q10",
+      "best_sim": 0.7375,
+      "covered": true
+    },
+    {
+      "id": "l20",
+      "topic": "credit_transfer",
+      "best_golden_id": "q11",
+      "best_sim": 0.8916,
+      "covered": true
+    },
+    {
+      "id": "l21",
+      "topic": "credit_transfer",
+      "best_golden_id": "q25",
+      "best_sim": 0.7264,
+      "covered": true
+    },
+    {
+      "id": "l22",
+      "topic": "course_repeat",
+      "best_golden_id": "q12",
+      "best_sim": 0.82,
+      "covered": true
+    },
+    {
+      "id": "l23",
+      "topic": "course_repeat",
+      "best_golden_id": "q12",
+      "best_sim": 0.7479,
+      "covered": true
+    },
+    {
+      "id": "l24",
+      "topic": "grading",
+      "best_golden_id": "q13",
+      "best_sim": 0.8907,
+      "covered": true
+    },
+    {
+      "id": "l25",
+      "topic": "grading",
+      "best_golden_id": "q13",
+      "best_sim": 0.8732,
+      "covered": true
+    },
+    {
+      "id": "l26",
+      "topic": "fees",
+      "best_golden_id": "q14",
+      "best_sim": 0.8371,
+      "covered": true
+    },
+    {
+      "id": "l27",
+      "topic": "retake_exam",
+      "best_golden_id": "q15",
+      "best_sim": 0.8643,
+      "covered": true
+    },
+    {
+      "id": "l28",
+      "topic": "retake_exam",
+      "best_golden_id": "q16",
+      "best_sim": 0.856,
+      "covered": true
+    },
+    {
+      "id": "l29",
+      "topic": "campus_shuttle",
+      "best_golden_id": "q27",
+      "best_sim": 0.974,
+      "covered": true
+    },
+    {
+      "id": "l30",
+      "topic": "campus_shuttle",
+      "best_golden_id": "q27",
+      "best_sim": 0.6034,
+      "covered": false
+    },
+    {
+      "id": "l31",
+      "topic": "campus_shuttle",
+      "best_golden_id": "q28",
+      "best_sim": 0.8755,
+      "covered": true
+    },
+    {
+      "id": "l32",
+      "topic": "campus_shuttle",
+      "best_golden_id": "q28",
+      "best_sim": 0.8341,
+      "covered": true
+    },
+    {
+      "id": "l33",
+      "topic": "campus_shuttle",
+      "best_golden_id": "q29",
+      "best_sim": 0.9593,
+      "covered": true
+    },
+    {
+      "id": "l34",
+      "topic": "library_hours",
+      "best_golden_id": "q31",
+      "best_sim": 0.9358,
+      "covered": true
+    },
+    {
+      "id": "l35",
+      "topic": "library_hours",
+      "best_golden_id": "q30",
+      "best_sim": 0.7775,
+      "covered": true
+    },
+    {
+      "id": "l36",
+      "topic": "library_hours",
+      "best_golden_id": "q30",
+      "best_sim": 0.9076,
+      "covered": true
+    },
+    {
+      "id": "l37",
+      "topic": "library_hours",
+      "best_golden_id": "q32",
+      "best_sim": 1.0,
+      "covered": true
+    },
+    {
+      "id": "l38",
+      "topic": "library_hours",
+      "best_golden_id": "q31",
+      "best_sim": 0.8671,
+      "covered": true
+    },
+    {
+      "id": "l39",
+      "topic": "sports_complex",
+      "best_golden_id": "q33",
+      "best_sim": 0.9145,
+      "covered": true
+    },
+    {
+      "id": "l40",
+      "topic": "sports_complex",
+      "best_golden_id": "q20",
+      "best_sim": 0.7272,
+      "covered": true
+    },
+    {
+      "id": "l41",
+      "topic": "sports_complex",
+      "best_golden_id": "q34",
+      "best_sim": 0.9904,
+      "covered": true
+    },
+    {
+      "id": "l42",
+      "topic": "sports_complex",
+      "best_golden_id": "q20",
+      "best_sim": 0.762,
+      "covered": true
+    }
+  ]
+}
