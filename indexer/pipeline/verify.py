@@ -26,6 +26,9 @@ MIN_CHARS = 200
 MAX_GARBLE_RATIO = 0.30
 
 _TERMINAL = tuple('.!?)"\'”:;|')
+_PDF_FOOTER = re.compile(
+    r"(?:\s+(?:Page\s+\d+\s+of\s+\d+|[A-Z][A-Za-z&]+(?:\s+[A-Za-z&]+){0,7}\s+\d{4}(?:\s*\|\s*\d+|\s+\d+)?|\d{1,3}\s*\|\s*[A-Z][A-Za-z&]+(?:\s+[A-Za-z&]+){0,5}\s+\d{4}|\|\s*\d+|\d{1,3}))+$"
+)
 _VERSION_TOKENS = re.compile(
     r"\b(19|20)\d{2}([-_/]\d{2,4})?\b|\bv\d+(\.\d+)*\b|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b",
     re.IGNORECASE,
@@ -135,6 +138,8 @@ def check_completeness(info: DocInfo) -> Check:
     if missing:
         return Check(False, "missing metadata: " + ", ".join(missing))
     stripped = info.text.rstrip()
+    if stripped and info.source.lower().endswith(".pdf"):
+        stripped = _PDF_FOOTER.sub("", stripped).rstrip()
     if stripped and not stripped.endswith(_TERMINAL):
         tail = stripped[-30:].replace("\n", " ")
         return Check(False, f"text looks truncated (ends mid-sentence: '...{tail}')")
