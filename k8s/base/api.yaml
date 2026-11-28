@@ -53,10 +53,10 @@ spec:
           resources:
             requests:
               cpu: 100m
-              memory: 128Mi
+              memory: 192Mi
             limits:
               cpu: 500m
-              memory: 256Mi
+              memory: 384Mi
           startupProbe:
             httpGet:
               path: /healthz
@@ -78,9 +78,15 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
+            - name: data
+              mountPath: /data/traces
+              subPath: traces
       volumes:
         - name: tmp
           emptyDir: {}
+        - name: data
+          persistentVolumeClaim:
+            claimName: rahbar-data-pvc
 ---
 apiVersion: v1
 kind: Service

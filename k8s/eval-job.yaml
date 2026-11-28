@@ -1,0 +1,83 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rahbar-eval
+  namespace: rahbar
+  labels:
+    app.kubernetes.io/name: eval
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: eval
+    spec:
+      serviceAccountName: rahbar-api
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: eval
+          image: rahbar-eval:dev
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          args:
+            - "--api"
+            - "http://api-candidate:8000"
+            - "--chroma-host"
+            - "chroma"
+            - "--chroma-port"
+            - "8000"
+            - "--collection"
+            - "rahbar_c250"
+            - "--label"
+            - "candidate-k8s"
+            - "--out-dir"
+            - "/data/results"
+            - "--gate-baseline"
+            - "/data/results/baseline.json"
+            - "--gate-config"
+            - "/etc/rahbar-gate/gate.yaml"
+          envFrom:
+            - configMapRef:
+                name: rahbar-config
+            - secretRef:
+                name: rahbar-secret
+                optional: true
+          env:
+            - name: CHROMA_COLLECTION
+              value: "rahbar_c250"
+            - name: JUDGE_MODEL
+              value: "qwen2.5:3b"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: data
+              mountPath: /data
+            - name: gate-config
+              mountPath: /etc/rahbar-gate
+              readOnly: true
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: data
+          persistentVolumeClaim:
+            claimName: rahbar-data-pvc
+        - name: gate-config
+          configMap:
+            name: rahbar-gate

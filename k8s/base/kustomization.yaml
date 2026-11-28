@@ -6,10 +6,13 @@ namespace: rahbar
 resources:
   - namespace.yaml
   - serviceaccounts.yaml
+  - pvc.yaml
   - configmap.yaml
+  - gate-configmap.yaml
   - chroma-statefulset.yaml
   - redis.yaml
   - api.yaml
+  - api-candidate.yaml
   - ui.yaml
   - indexer-job.yaml
   - ingress.yaml
