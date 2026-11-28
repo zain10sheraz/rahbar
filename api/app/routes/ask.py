@@ -13,6 +13,8 @@ router = APIRouter(prefix="/api")
 @router.post("/ask", response_model=AskResponse)
 def ask(body: AskRequest, request: Request) -> AskResponse:
     state = request.app.state
+    # Evaluation sends X-Bypass-Cache so repeated runs measure the pipeline, not the cache.
+    use_cache = request.headers.get("X-Bypass-Cache", "") not in ("1", "true")
     return answer_question(
-        body.question, state.retriever, state.provider, state.settings, state.cache
+        body.question, state.retriever, state.provider, state.settings, state.cache, use_cache=use_cache
     )
