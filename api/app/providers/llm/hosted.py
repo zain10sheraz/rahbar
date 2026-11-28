@@ -18,18 +18,7 @@ from pydantic import ValidationError
 
 log = logging.getLogger("rahbar.llm.hosted")
 
-SYSTEM_PROMPT = """You are RAHBAR, an academic assistant for FAST-NUCES.
-Answer the question ONLY based on the numbered passages below.
-If the passages do not contain the answer, set answered_from_context to false and state clearly that the corpus does not cover this question.
-You MUST output strictly in valid JSON matching this schema:
-{
-  "reasoning": "brief rationale",
-  "answer": "clear, direct answer",
-  "citations": [{"source": "filename.pdf", "section": "section title", "page": 1}],
-  "answered_from_context": true or false,
-  "confidence": "high" or "medium" or "low"
-}
-"""
+from .prompt import SYSTEM_PROMPT, build_user_prompt  # noqa: E402
 
 
 def _safe_fallback(question: str, reason: str = "Hosted LLM fallback triggered") -> Answer:
@@ -59,11 +48,7 @@ class HostedProvider:
                 confidence="low",
             )
 
-        evidence_text = "\n\n".join(
-            f"[{i+1}] Source: {p.source}, Section: {p.section}, Page: {p.page or 1}\n{p.text}"
-            for i, p in enumerate(passages)
-        )
-        user_prompt = f"Evidence:\n{evidence_text}\n\nQuestion: {question}"
+        user_prompt = build_user_prompt(question, passages)
 
         headers = {
             "Content-Type": "application/json",
