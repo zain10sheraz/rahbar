@@ -1,6 +1,6 @@
 # Assignment 03 — RAGOps Report (Project RAHBAR)
 
-**Team Members:** Mannan Jaffery (`<Roll No>`) & Zain Sheraz (`<Roll No>`)  
+**Team Members:** Mannan Jaffery (`24i-3038`) & Zain Sheraz (`24i-3115`)  
 **Repository:** <https://github.com/zain10sheraz/rahbar> (branch `feat/ragops`, PR #8)
 
 ---
@@ -72,11 +72,33 @@
 
 ---
 
-## Appendix: Required Screenshots Checklist
+## Appendix: Screenshots & Exact Commands
 
-1. **A:** Verification report for Batch B + second unchanged ingestion run showing `0` chunks embedded.
-2. **B:** Evaluation summary table with all three levels (`suite-baseline-*.md`).
-3. **C:** Release gate failing (`bad-topk1` / `cand-c250`) and passing (`cand-floor55`).
-4. **D:** Full JSON trace record + `scripts/trace_show.py <trace_id>` rebuilding the prompt.
-5. **E:** `scripts/coverage.py` output before (`66.7%`) and after (`90.5%`) adding new golden questions.
-6. **F:** `kubectl get all,pvc,configmap,cronjob,job -n rahbar`; logs of completed `indexer` and `rahbar-eval` Jobs; gate result flipping after `configmap/rahbar-gate` edit; `kubectl rollout status` and `kubectl rollout undo` with trace afterwards showing `collection: "rahbar"` and `embedding_model: "nomic-embed-text"`.
+1. **A1 — Verification report for Batch B (pass/fail per check + reasons):**  
+   `python -m json.tool "<scratch>/part_a_demo/data/reports/verify-20261128T153906Z.json" | Select-Object -First 80`
+2. **A2 — Second ingestion run on unchanged corpus (`chunks_embedded: 0`):**  
+   `kubectl delete job indexer -n rahbar --ignore-not-found; kubectl apply -f k8s/base/indexer-job.yaml; kubectl wait --for=condition=complete job/indexer -n rahbar --timeout=180s; kubectl logs job/indexer -n rahbar --tail=15`
+3. **B — Evaluation summary with all three levels:**  
+   `Get-Content eval/results/suite-baseline-20261128T154720Z.md`
+4. **C1 — Release gate FAIL:**  
+   `python -m eval.ragops.gate --candidate eval/results/suite-cand-c250-20261128T155624Z.json --baseline eval/results/suite-baseline-20261128T154720Z.json --config eval/gate.yaml`
+5. **C2 — Release gate PASS:**  
+   `python -m eval.ragops.gate --candidate eval/results/suite-cand-floor55-20261128T160553Z.json --baseline eval/results/suite-baseline-20261128T154720Z.json --config eval/gate.yaml`
+6. **D1 — One full JSON trace record:**  
+   `(Get-Content traces/traces.jsonl | Select-String "2fc2f210ca114892b191cc2a1421ab91").Line | python -m json.tool`
+7. **D2 — Trace tool rebuilding the prompt for a trace ID:**  
+   `python scripts/trace_show.py 2fc2f210ca114892b191cc2a1421ab91 --file traces/traces.jsonl`
+8. **E1 — Coverage output BEFORE adding new golden questions (`66.7% < 85.0%`):**  
+   `python -c "import json; d=json.load(open('eval/results/coverage-before.json')); print('Coverage:', str(d['covered'])+'/'+str(d['live_queries']), str(round(d['coverage_share']*100,1))+'% < 85.0%'); print('Uncovered topics:', {k: len(v) for k,v in d['uncovered_by_topic'].items()})"`
+9. **E2 — Coverage output AFTER adding new golden questions (`90.5% >= 85.0%`):**  
+   `$env:OLLAMA_URL="http://localhost:11434"; python scripts/coverage.py --golden eval/golden.jsonl --queries eval/live_queries.jsonl --out eval/results/coverage-after.json`
+10. **F1 — All Kubernetes resources in `rahbar`:**  
+    `kubectl get all,pvc,configmap,cronjob,job -n rahbar`
+11. **F2 — Completed ingestion Job logs:**  
+    `kubectl logs job/indexer -n rahbar --tail=25`
+12. **F3 — Completed evaluation Job logs:**  
+    `kubectl logs job/rahbar-eval -n rahbar --tail=30`
+13. **F4 — Gate result flipping after ConfigMap edit (without rebuilding image):**  
+    `kubectl apply -f k8s/base/gate-configmap.yaml; ...` (FAIL) → `kubectl patch configmap rahbar-gate -n rahbar ...; ...` (PASS)
+14. **F5 — `kubectl rollout status` + `kubectl rollout undo` + trace afterwards:**  
+    `kubectl set env deployment/api CHROMA_COLLECTION=rahbar_c250 TOP_K=1 -n rahbar; kubectl rollout status deployment/api -n rahbar --timeout=180s` → `kubectl rollout undo deployment/api -n rahbar; kubectl rollout status deployment/api -n rahbar --timeout=180s` → `/api/ask` + `kubectl logs deployment/api -n rahbar --tail=10 | Select-String "trace"`
