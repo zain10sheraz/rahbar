@@ -1,0 +1,36 @@
+{
+  "paraphrase": [
+    ["What CGPA keeps a student off academic warning?", "Which cumulative grade point average must a student maintain to avoid being warned academically?"],
+    ["A student must attend 80 percent of lectures.", "Students are required to be present in at least four fifths of the classes."],
+    ["How do I appeal a grade?", "What is the procedure for challenging the grade I received?"],
+    ["The final examination is held at the end of the semester.", "At the close of each term the final exam takes place."],
+    ["Tuition fee is charged per credit hour.", "Students pay tuition according to the number of credit hours they register."],
+    ["A course may be repeated to improve the grade.", "Students can retake a subject in order to get a better mark."],
+    ["Plagiarism leads to disciplinary action.", "Copying someone else's work results in punishment by the disciplinary committee."],
+    ["Late fee is charged after the due date.", "A penalty applies if the dues are paid after the deadline."],
+    ["Students on probation cannot hold a society office.", "A person on academic probation is not allowed to be an officer of a student society."],
+    ["The degree requires 136 credit hours.", "To graduate one has to complete one hundred thirty six credit hours."],
+    ["Withdrawal from a course must be requested before the deadline.", "A student who wants to drop a subject has to apply before the last date."],
+    ["Mobile phones are not allowed in the examination hall.", "Cell phones must not be taken into the exam room."],
+    ["The library fine is Rs. 20 per day.", "Each day a book is overdue costs twenty rupees."],
+    ["Faculty members may hold equity in a start-up.", "Teachers are permitted to own shares of a new technology company."],
+    ["A refund of fee is possible within the first week.", "Money paid as fees can be returned if requested during week one."]
+  ],
+  "unrelated": [
+    ["What CGPA keeps a student off academic warning?", "The cafeteria serves biryani on Fridays."],
+    ["A student must attend 80 percent of lectures.", "The Ravi river floods in monsoon season."],
+    ["How do I appeal a grade?", "Photosynthesis converts sunlight into chemical energy."],
+    ["The final examination is held at the end of the semester.", "The cricket team won the match by five wickets."],
+    ["Tuition fee is charged per credit hour.", "Mount K2 is the second highest mountain in the world."],
+    ["A course may be repeated to improve the grade.", "The recipe needs two cups of flour and a pinch of salt."],
+    ["Plagiarism leads to disciplinary action.", "A new smartphone was released with a faster camera."],
+    ["Late fee is charged after the due date.", "Honey bees communicate through a waggle dance."],
+    ["Students on probation cannot hold a society office.", "The train to Lahore departs at six in the morning."],
+    ["The degree requires 136 credit hours.", "Rainfall was below average across the northern region."],
+    ["Withdrawal from a course must be requested before the deadline.", "The painting was sold at an auction in London."],
+    ["Mobile phones are not allowed in the examination hall.", "Mangoes ripen best in the summer heat."],
+    ["The library fine is Rs. 20 per day.", "The satellite entered orbit after a successful launch."],
+    ["Faculty members may hold equity in a start-up.", "Green tea is often served after dinner."],
+    ["A refund of fee is possible within the first week.", "The museum opens its new dinosaur gallery tomorrow."]
+  ]
+}

@@ -24,6 +24,9 @@ patches:
       kind: Job
       name: indexer
     patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/command
+        value: ["python", "-m", "pipeline.run"]
       - op: add
         path: /spec/template/spec/containers/0/args
         value: ["--dummy"]
@@ -31,3 +34,10 @@ patches:
         path: /spec/template/spec/containers/0/volumeMounts/1
       - op: remove
         path: /spec/template/spec/volumes/1
+  - target:
+      kind: Deployment
+      name: api-candidate
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 0

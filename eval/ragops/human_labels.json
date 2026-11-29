@@ -1,0 +1,12 @@
+{
+  "q01": {"supported": true, "note": "100% attendance, max 20% condoned by HoD matches p.10"},
+  "q02": {"supported": true, "note": "Ineligible for final exam matches p.10 rule 1.22"},
+  "q03": {"supported": true, "note": "2.00 CGPA resets warning count matches p.25 rule 5.7"},
+  "q04": {"supported": true, "note": "8-week semester, only repeat courses matches p.28 rule 6.1-6.2 (3B judge false negative)"},
+  "q05": {"supported": true, "note": "Fee neither refunded nor carried forward matches p.29 rule 6.9"},
+  "q06": {"supported": true, "note": "No scholarships/concessions in summer matches p.29 rule 6.10"},
+  "q07": {"supported": true, "note": "Plagiarism definition matches p.34"},
+  "q08": {"supported": true, "note": "50% semester work / 50% final exam matches p.24 rule 5.2"},
+  "q14": {"supported": true, "note": "Two weeks earlier than start of semester matches Student Handbook p.18 (3B judge false negative)"},
+  "q22": {"supported": true, "note": "HoD can condone at most 20%, so 25% is ineligible matches p.10 (3B judge false negative)"}
+}

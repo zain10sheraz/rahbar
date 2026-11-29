@@ -34,6 +34,8 @@ class Chunk:
     page: int
     doc_version: str
     superseded: bool
+    doc_id: str = ""         # document id (the source file name); lets us find every chunk of one document
+    content_hash: str = ""   # sha256 of the source file, so changes are detectable
 
     def metadata(self) -> dict[str, str | int | bool]:
         """Chroma metadata values must be str, int, float or bool."""
@@ -43,6 +45,8 @@ class Chunk:
             "page": self.page,
             "doc_version": self.doc_version,
             "superseded": self.superseded,
+            "doc_id": self.doc_id or self.source,
+            "content_hash": self.content_hash,
         }
 
 

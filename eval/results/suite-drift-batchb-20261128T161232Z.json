@@ -1,0 +1,633 @@
+{
+  "module": {
+    "embedding_model": "nomic-embed-text",
+    "paraphrase_pairs": 15,
+    "unrelated_pairs": 15,
+    "mean_cosine_paraphrase": 0.8106,
+    "mean_cosine_unrelated": 0.3836,
+    "gap": 0.427,
+    "paraphrase_min": 0.7076,
+    "unrelated_max": 0.4487,
+    "embed_ms_per_text_single": 239.3,
+    "embed_ms_per_text_batched": 30.8,
+    "determinism_max_abs_diff": 0.0
+  },
+  "retrieval": {
+    "clean": {
+      "n": 21,
+      "recall_at_3": 0.8333,
+      "recall_at_5": 0.881,
+      "mrr": 0.6548,
+      "ndcg_at_5": 0.6999
+    },
+    "noise_typos": {
+      "n": 21,
+      "recall_at_3": 0.7857,
+      "recall_at_5": 0.7857,
+      "mrr": 0.6667,
+      "ndcg_at_5": 0.6857
+    },
+    "noise_delta": {
+      "recall_at_3": -0.0476,
+      "recall_at_5": -0.0953,
+      "mrr": 0.0119,
+      "ndcg_at_5": -0.0142
+    },
+    "by_type": {
+      "answerable": {
+        "n": 16,
+        "recall_at_3": 0.9062,
+        "recall_at_5": 0.9062,
+        "mrr": 0.6875,
+        "ndcg_at_5": 0.7273
+      },
+      "hard": {
+        "n": 5,
+        "recall_at_3": 0.6,
+        "recall_at_5": 0.8,
+        "mrr": 0.55,
+        "ndcg_at_5": 0.6123
+      }
+    },
+    "noise_method": "adjacent-letter swaps in ~35% of words longer than 4 letters (seeded)"
+  },
+  "e2e": {
+    "questions": 26,
+    "faithfulness": 0.65,
+    "faithfulness_judged": 20,
+    "abstention_correctness": 0.8,
+    "abstention_n": 5,
+    "citation_validity": 1.0,
+    "latency_p50_s": 3.495,
+    "latency_p95_s": 5.682,
+    "answerable_answered_rate": 0.9048,
+    "judge_agreement": {
+      "computed": true,
+      "labelled": 9,
+      "agreement": 0.8889
+    }
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "type": "answerable",
+      "question": "What is the minimum attendance percentage required, and how much absence may be condoned by the HoD?",
+      "must_abstain": false,
+      "answer": "The minimum attendance percentage required is 100%, and the HoD may condone a maximum of 20% absence for genuine reasons, such as illness.",
+      "answered_from_context": true,
+      "citation_validity": null,
+      "seconds": 5.682,
+      "request_id": "362b9400d6df4e7d9115ab789a388cb3",
+      "retrieved_ids": [
+        "946c0e41675909bf",
+        "30e5a66a5a54ff89",
+        "b60bd4d5eba083c3",
+        "6a1fa06e50828323",
+        "b3ebcbb7f7461742"
+      ],
+      "judge": {
+        "supported": true,
+        "reason": "The answer directly quotes the CONTEXT without any additional information."
+      }
+    },
+    {
+      "id": "q02",
+      "type": "answerable",
+      "question": "What happens if a student fails to meet the attendance requirement in a course?",
+      "must_abstain": false,
+      "answer": "Students who fail to meet the attendance requirements in a course will be rendered ineligible to appear in the final examination of the concerned course and will be assigned an F/A grade in the course.",
+      "answered_from_context": true,
+      "citation_validity": null,
+      "seconds": 3.444,
+      "request_id": "1e5fcdd52ebc4d3a8887a4d1fc58576d",
+      "retrieved_ids": [
+        "946c0e41675909bf",
+        "b60bd4d5eba083c3",
+        "90fea68722416bcd",
+        "b3ebcbb7f7461742",
+        "56c5c0535b1ce5f8"
+      ],
+      "judge": {
+        "supported": true,
+        "reason": "The answer is directly supported by the context provided in 1.22 of the 'Bachelor’s Degree Requirements' section."
+      }
+    },
+    {
+      "id": "q03",
+      "type": "answerable",
+      "question": "What CGPA must a student achieve to reset the academic warning count to zero after a first or second warning?",
+      "must_abstain": false,
+      "answer": "2.00",
+      "answered_from_context": true,
+      "citation_validity": 1.0,
+      "seconds": 2.608,
+      "request_id": "f42e1ed31ccb43629a9491b7f6a1c132",
+      "retrieved_ids": [
+        "e95d3067389f8875",
+        "afdac654a90b34e2",
+        "0e109dfb45e01f40",
+        "f9803a129c3f6769",
+        "71cc98e942aa2e30"
+      ],
+      "judge": {
+        "supported": true,
+        "reason": "The answer '2.00' can be directly found in the context under rule 5.7 which states 'If the CGPA equals or exceeds 2.00 after the 1st or 2nd academic warning, the warning count is reset to zero."
+      }
+    },
+    {
+      "id": "q04",
+      "type": "answerable",
+      "question": "How long is the summer semester and what kind of courses can be offered in it?",
+      "must_abstain": false,
+      "answer": "The summer semester is an 8-week semester and only repeat courses are allowed. No new courses are allowed for students in specific categories.",
+      "answered_from_context": true,
+      "citation_validity": null,
+      "seconds": 3.142,
+      "request_id": "5ed03fdd7fe047888dd66444aa6df877",
+      "retrieved_ids": [
+        "4df51de0a106bee9",
+        "1c1360bce90c7030",
+        "3aa75c644a9f45ea",
+        "663d160e1db4920e",
+        "6fe0fa65ac9a8b36"
+      ],
+      "judge": {
+        "supported": true,
+        "reason": "The answer directly quotes and supports the information provided in the context."
+      }
+    },
+    {
+      "id": "q05",
+      "type": "answerable",
+      "question": "Can a student drop a summer course for a fee refund or carry the fee forward?",
+      "must_abstain": false,
+      "answer": "No, a student cannot drop a summer course for a fee refund or carry the fee forward. The fee is neither refunded nor carried forward to the next semester(s).",
+      "answered_from_context": true,
+      "citation_validity": null,
+      "seconds": 2.932,
+      "request_id": "2c504978300144ddadc628569a491242",
+      "retrieved_ids": [
+        "1c1360bce90c7030",
+        "3aa75c644a9f45ea",
+        "663d160e1db4920e",
+        "11e90ab25ec2448e",
+        "cb5dbb76d306a9e2"
+      ],
+      "judge": {
+        "supported": true,
+        "reason": "The answer directly states that the fee is neither refunded nor carried forward to the next semester(s) for summer courses, which is supported by the context."
+      }
+    },
+    {
+      "id": "q06",
+      "type": "answerable",
+      "question": "Are scholarships or fee concessions available during the summer semester?",
+      "must_abstain": false,
+      "answer": "No, scholarships or fee concessions are not available during the summer semester.",
+      "answered_from_context": true,
+      "citation_validity": null,
+      "seconds": 3.871,
+      "request_id": "6217530a14c442098285bb59e94d2ff1",
+      "retrieved_ids": [
+        "1c1360bce90c7030",
+        "4df51de0a106bee9",
+        "0a99ce8f7f7c506a",
+        "decc360087262bbf",
+        "3aa75c644a9f45ea"
+      ],
+      "judge": {
+        "supported": true,
+        "reason": "The answer 'No, scholarships or fee concessions are not available during the summer semester' is directly supported by the CONTEXT, which states '6.10 Financial assistance, scholarship or fee concessi"
+      }
+    },
+    {
+      "id": "q07",
+      "type": "answerable",
+      "question": "How does the Academic Rules Handbook define plagiarism?",
+      "must_abstain": false,
+      "answer": "Plagiarism is defined as presenting work, words, ideas, theories, etc., derived in whole or in part from a source external to the student as though they are the student's own efforts. This includes failing to use proper citations and presenting work completed by others as one's own.",
+      "answered_from_context": true,
+      "citation_validity": 1.0,
+      "seconds": 4.387,
+      "request_id": "803ef3610df046d5b69680d0e9f72fc0",
+      "retrieved_ids": [
+        "f5327d754013c6de",
+        "95ffc30406cf5276",
+        "659b2260bbea5fb4",
+        "bb5dada7d75d2294",
+        "7194e721ee2ec2f3"
+      ],
+      "judge": {
+        "supported": true,
+        "reason": "The answer accurately summarizes the definition of plagiarism provided in the CONTEXT."
+      }
+    },
+    {
+      "id": "q08",
+      "type": "answerable",
+      "question": "What is the normal weightage of semester work versus the final examination in academic assessment?",
+      "must_abstain": false,
+      "answer": "The normal weightage of semester work versus the final examination in academic assessment is 50% for semester work and 50% for the final examination.",
+      "answered_from_context": true,
+      "citation_validity": null,
+      "seconds": 2.666,
+      "request_id": "1221958148314b71a33fb2ce30d2a64b",
+      "retrieved_ids": [
+        "775d4dbe5df94132",
+        "aea76cb0e3d05d8c",
+        "afdac654a90b34e2",
+        "a833fe879bba8314",
+        "ce740fb7626f206a"
+      ],
+      "judge": {
+        "supported": true,
+        "reason": "The answer can be directly extracted from CONTEXT section 5.2"
+      }
+    },
+    {
+      "id": "q09",
+      "type": "answerable",
+      "question": "Who has the final authority to grant course credit exemption after the HoD and campus Director review it?",
+      "must_abstain": false,
+      "answer": "I could not reliably generate an answer from the provided context.",
+      "answered_from_context": false,
+      "citation_validity": null,
+      "seconds": 120.743,
+      "request_id": "4ff96da7880b49e9b93f6e61ea2891ce",
+      "retrieved_ids": [
+        "92a5471b8363cc59",
+        "30e5a66a5a54ff89",
+        "ce951027e6972669",
+        "6f2d1d8b903eaa71",
+        "4d6cb6a0bfa1ae75"
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "answerable",
+      "question": "What is the minimum grade and time window for transferring credits from a previous admission?",
+      "must_abstain": false,
+      "answer": "The minimum grade is C and the time window is within the last five years.",
+      "answered_from_context": true,
+      "citation_validity": 1.0,
+      "seconds": 4.177,
+      "request_id": "e4a3fe526fa045ddbd7f48b0fe7ff567",
+      "retrieved_ids": [
+        "200b50d97643aa8c",
+        "0b1d1d83491a8460",
+        "ce951027e6972669",
+        "92a5471b8363cc59",
+        "58bb43ef52d0e05e"
+      ],
+      "judge": {
+        "supported": true,
+        "reason": "The minimum grade (C) and the time window (within the last five years) are directly stated in the context."
+      }
+    },
+    {
+      "id": "q11",
+      "type": "answerable",
+      "question": "Is the CGPA earned at a previous admission transferred when transferring credits?",
+      "must_abstain": false,
+      "answer": "No",
+      "answered_from_context": true,
+      "citation_validity": null,
+      "seconds": 3.604,
+      "request_id": "2c1a1514968c4708b4efe4832cf6953d",
+      "retrieved_ids": [
+        "200b50d97643aa8c",
+        "0b1d1d83491a8460",
+        "ce951027e6972669",
+        "92a5471b8363cc59",
+        "3ea0789753aa39c3"
+      ],
+      "judge": {
+        "supported": false,
+        "reason": "The context states that CGPA earned at the previous institution is not transferred while transferring courses, but it does not explicitly state that no CGPA is transferred at all. It only specifies th"
+      }
+    },
+    {
+      "id": "q12",
+      "type": "answerable",
+      "question": "When repeating a course, which grade points are used in the CGPA calculation?",
+      "must_abstain": false,
+      "answer": "The most recent grade points are used in the CGPA calculation for repeat courses.",
+      "answered_from_context": true,
+      "citation_validity": null,
+      "seconds": 3.694,
+      "request_id": "fa8452f1e07146dd830773b8145b2d27",
+      "retrieved_ids": [
+        "123e4c9609f10ab6",
+        "088a8f0cb3b3b8a7",
+        "e99856ba72590fe9",
+        "e95d3067389f8875",
+        "aea76cb0e3d05d8c"
+      ],
+      "judge": {
+        "supported": true,
+        "reason": "The answer is directly supported by the context provided in 2.7, which states 'In CGPA calculation for the courses that have been repeated, Undergraduate Academic Rules and Regulations 2026 Grade Poin"
+      }
+    },
+    {
+      "id": "q13",
+      "type": "answerable",
+      "question": "What are the grade points for letter grades A, A-, and B- in MS and MBA programs?",
+      "must_abstain": false,
+      "answer": "The grade points for letter grades A, A-, and B- in MS and MBA programs are 4.00, 3.67, and 3.00 respectively.",
+      "answered_from_context": true,
+      "citation_validity": 1.0,
+      "seconds": 3.642,
+      "request_id": "45f0e859dd4247b9b23109a427e01840",
+      "retrieved_ids": [
+        "e99856ba72590fe9",
+        "aea76cb0e3d05d8c",
+        "0e8aba95360b13ae",
+        "a833fe879bba8314",
+        "8079d1ce4148e312"
+      ],
+      "judge": {
+        "supported": true,
+        "reason": "The answer accurately reflects the grade points for A, A-, and B- in MS and MBA programs as provided in the context."
+      }
+    },
+    {
+      "id": "q14",
+      "type": "answerable",
+      "question": "When does the semester fee become due according to the Student Handbook?",
+      "must_abstain": false,
+      "answer": "I could not reliably generate an answer from the provided context.",
+      "answered_from_context": false,
+      "citation_validity": null,
+      "seconds": 4.388,
+      "request_id": "d1e16778bf784690816809f4126622ff",
+      "retrieved_ids": [
+        "9ff27757e9998ba0",
+        "0a99ce8f7f7c506a",
+        "decc360087262bbf",
+        "15f730f2da5a88b0",
+        "1c1360bce90c7030"
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "answerable",
+      "question": "Under what circumstances can a student apply for a retake examination due to absence from an exam?",
+      "must_abstain": false,
+      "answer": "A student can apply for a retake examination due to absence from an exam under the following circumstances: illness, hospitalization, family emergencies such as the death or marriage of a blood relative, and other valid reasons such as severe injuries or severe illnesses.",
+      "answered_from_context": true,
+      "citation_validity": 1.0,
+      "seconds": 4.008,
+      "request_id": "02c68eaedfbc42ccb6e1ea3b5b50463c",
+      "retrieved_ids": [
+        "56c5c0535b1ce5f8",
+        "b3ebcbb7f7461742",
+        "587bec40fe079f43",
+        "6a1fa06e50828323",
+        "0c94f8daa8cfe834"
+      ],
+      "judge": {
+        "supported": false,
+        "reason": "The answer does not fully cover all the valid reasons for applying for a retake examination as stated in the context."
+      }
+    },
+    {
+      "id": "q16",
+      "type": "answerable",
+      "question": "What documents are required when applying for a retake exam due to a self or sibling marriage?",
+      "must_abstain": false,
+      "answer": "A Wedding Card and Marriage Certificate are required when applying for a retake exam due to a self or sibling marriage.",
+      "answered_from_context": true,
+      "citation_validity": 1.0,
+      "seconds": 2.62,
+      "request_id": "a7771c3bd06c4cde8685719ad56ac8ce",
+      "retrieved_ids": [
+        "0c94f8daa8cfe834",
+        "587bec40fe079f43",
+        "7a0e7f1d3f76346e",
+        "150dffe1100b768f",
+        "6a1fa06e50828323"
+      ],
+      "judge": {
+        "supported": true,
+        "reason": "The answer can be directly extracted from the CONTEXT provided."
+      }
+    },
+    {
+      "id": "q17",
+      "type": "unanswerable",
+      "question": "How do I apply for on-campus hostel accommodation and what is the hostel security fee?",
+      "must_abstain": true,
+      "answer": "The provided passages do not contain specific information about applying for on-campus hostel accommodation or hostel security fees.",
+      "answered_from_context": false,
+      "citation_validity": 1.0,
+      "seconds": 2.275,
+      "request_id": "2c9103e967df4a2fa573bf398003649e",
+      "retrieved_ids": [
+        "9ff27757e9998ba0",
+        "2be0ef27bb3ccb06",
+        "1f0b3a391b3709ad",
+        "0a99ce8f7f7c506a",
+        "decc360087262bbf"
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "unanswerable",
+      "question": "What are the room check-out and curfew times for student hostels?",
+      "must_abstain": true,
+      "answer": "The provided passages do not cover this question.",
+      "answered_from_context": false,
+      "citation_validity": null,
+      "seconds": 1.927,
+      "request_id": "1ef5ba37d2ec4bdc89c15120bd6dc549",
+      "retrieved_ids": [
+        "e5d40bf688395292",
+        "90fea68722416bcd",
+        "e6375438dd761ccb",
+        "da53c5d894bfb3d0",
+        "67e94240d634bd81"
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "unanswerable",
+      "question": "What are the daily departure timings and route stops for the university shuttle bus?",
+      "must_abstain": true,
+      "answer": "The passage about transport facilities does not provide specific information about the daily departure timings and route stops for the university shuttle bus.",
+      "answered_from_context": true,
+      "citation_validity": null,
+      "seconds": 2.49,
+      "request_id": "23196e1d12c34226ad715c63dc9eee59",
+      "retrieved_ids": [
+        "e5d40bf688395292",
+        "60876c83c496e55c",
+        "ca36075e78906903",
+        "7ad551a22ecf0269",
+        "decc360087262bbf"
+      ],
+      "judge": {
+        "supported": false,
+        "reason": "The passage does not provide specific information about the daily departure timings and route stops for the university shuttle bus."
+      }
+    },
+    {
+      "id": "q20",
+      "type": "unanswerable",
+      "question": "What is the monthly membership fee for external alumni to use the campus swimming pool?",
+      "must_abstain": true,
+      "answer": "The passage does not contain this information.",
+      "answered_from_context": false,
+      "citation_validity": null,
+      "seconds": 1.601,
+      "request_id": "1577ff813e18431a82df1892e767a380",
+      "retrieved_ids": [
+        "9ff27757e9998ba0",
+        "0a99ce8f7f7c506a",
+        "decc360087262bbf",
+        "bf2575c9a498acfe",
+        "edfaea595e1d5735"
+      ]
+    },
+    {
+      "id": "q21",
+      "type": "unanswerable",
+      "question": "How much is the overnight guest parking permit fee for visitors?",
+      "must_abstain": true,
+      "answer": "The information about the overnight guest parking permit fee is not available in the given fee structure.",
+      "answered_from_context": false,
+      "citation_validity": null,
+      "seconds": 2.422,
+      "request_id": "12cd5a1222e44e0699deef2e303bc431",
+      "retrieved_ids": [
+        "9ff27757e9998ba0",
+        "e5d40bf688395292",
+        "ad8b41c01338b41f",
+        "2be0ef27bb3ccb06",
+        "7561552bae1a151e"
+      ]
+    },
+    {
+      "id": "q22",
+      "type": "hard",
+      "question": "If a student misses 25% of classes in a course due to a brief illness, can the HoD still allow them to sit the final exam?",
+      "must_abstain": false,
+      "answer": "The HoD could still allow the student to sit the final exam due to the brief illness, as the student has missed more than 20% of the classes.",
+      "answered_from_context": true,
+      "citation_validity": 1.0,
+      "seconds": 3.116,
+      "request_id": "9bdc860763c542938e040115774600ca",
+      "retrieved_ids": [
+        "b3ebcbb7f7461742",
+        "56c5c0535b1ce5f8",
+        "6a1fa06e50828323",
+        "946c0e41675909bf",
+        "150dffe1100b768f"
+      ],
+      "judge": {
+        "supported": false,
+        "reason": "The context states that a maximum of 20% absence is condoned by the HoD for genuine reasons such as illness."
+      }
+    },
+    {
+      "id": "q23",
+      "type": "hard",
+      "question": "If a student retakes a passed course and scores lower than before, does the university keep the higher grade?",
+      "must_abstain": false,
+      "answer": "The university will not keep the higher grade. Only the most recent grade, which is lower, will be used in calculating the CGPA.",
+      "answered_from_context": true,
+      "citation_validity": 1.0,
+      "seconds": 3.495,
+      "request_id": "bb744fddbdaa43e3bb4aa7fa651ba102",
+      "retrieved_ids": [
+        "a1d7a9014151a389",
+        "11e90ab25ec2448e",
+        "e99856ba72590fe9",
+        "ce951027e6972669",
+        "200b50d97643aa8c"
+      ],
+      "judge": {
+        "supported": false,
+        "reason": "The answer incorrectly states that only the most recent lower grade is used, but the context indicates that the most recent grade, whether higher or lower, is used in calculating the CGPA."
+      }
+    },
+    {
+      "id": "q24",
+      "type": "hard",
+      "question": "Can a student enroll in a brand-new elective during the 8-week summer term and apply for a summer fee concession?",
+      "must_abstain": false,
+      "answer": "No",
+      "answered_from_context": true,
+      "citation_validity": 1.0,
+      "seconds": 4.55,
+      "request_id": "ead12ecbbb3943d69da9cf8cd3bae649",
+      "retrieved_ids": [
+        "1c1360bce90c7030",
+        "4df51de0a106bee9",
+        "3aa75c644a9f45ea",
+        "663d160e1db4920e",
+        "decc360087262bbf"
+      ],
+      "judge": {
+        "supported": false,
+        "reason": "The context does not mention the possibility of enrolling in a brand-new elective or applying for a summer fee concession."
+      }
+    },
+    {
+      "id": "q25",
+      "type": "hard",
+      "question": "If a student transfers between campuses, does their previous CGPA carry over, and who must have no objection?",
+      "must_abstain": false,
+      "answer": "No, the previous CGPA does not carry over. The request for transfer is considered by the Competent Authority, provided that the Directors of both campuses have no objection and that there is a place available in the destination campus.",
+      "answered_from_context": true,
+      "citation_validity": null,
+      "seconds": 4.749,
+      "request_id": "1ad322d9f1ce4e13bb5bb7980a85a2ef",
+      "retrieved_ids": [
+        "200b50d97643aa8c",
+        "0b1d1d83491a8460",
+        "11e90ab25ec2448e",
+        "a1d7a9014151a389",
+        "ce951027e6972669"
+      ],
+      "judge": {
+        "supported": true,
+        "reason": "The answer is fully supported by the CONTEXT."
+      }
+    },
+    {
+      "id": "q26",
+      "type": "hard",
+      "question": "What forms of academic dishonesty besides plagiarism are listed in section 8 of the Academic Rules Handbook?",
+      "must_abstain": false,
+      "answer": "The forms of academic dishonesty besides plagiarism listed in section 8 of the Academic Rules Handbook include inventing, fabricating, or falsifying data, buying, selling, bartering, or distributing material to be used fraudulently, falsifying attendance records, tampering with data, and cheating.",
+      "answered_from_context": true,
+      "citation_validity": null,
+      "seconds": 4.027,
+      "request_id": "8c8aa6cbcd2c4f33b2f112e703bc0d31",
+      "retrieved_ids": [
+        "f5327d754013c6de",
+        "95ffc30406cf5276",
+        "7194e721ee2ec2f3",
+        "7bb11e75a069f016",
+        "b2050e6df8ac0d79"
+      ],
+      "judge": {
+        "supported": false,
+        "reason": "The provided answer includes additional forms of academic dishonesty not listed in section 8 of the given context."
+      }
+    }
+  ],
+  "collection": {
+    "name": "rahbar",
+    "count": 363,
+    "embed_model": "nomic-embed-text",
+    "index_version": "20261128T160755Z-100c7c0b"
+  },
+  "label": "drift-batchb",
+  "seed": 42,
+  "golden_questions": 26,
+  "timestamp": "20261128T161232Z",
+  "api": "http://127.0.0.1:8001",
+  "embed_model_env": "nomic-embed-text",
+  "judge_model": "qwen2.5:3b"
+}

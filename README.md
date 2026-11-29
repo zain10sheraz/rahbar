@@ -151,6 +151,67 @@ python3 eval/run_eval.py --api http://rahbar.local --golden eval/golden.yaml
 
 ---
 
+## Assignment 03 (RAGOps) — Commands for Parts A to F
+
+### Part A — Data Verification, Incremental Ingestion & Rollback
+```bash
+# Run verification + incremental ingestion (from indexer/)
+cd indexer
+python -m pipeline.ingest run
+
+# Re-run on unchanged corpus (embeds 0 chunks)
+python -m pipeline.ingest run
+
+# Check chunk count per document in Chroma
+python -m pipeline.ingest status
+
+# Roll back to a superseded archived document
+python -m pipeline.ingest restore annual-report-2019-20.pdf
+```
+
+### Part B — Offline Testing at Three Levels
+```bash
+python -m eval.ragops.run_suite --api http://localhost:8001 --chroma-host localhost --label baseline --repeat 2
+```
+
+### Part C — Change Experiment & Release Gate
+```bash
+# Deliberately bad candidate (TOP_K=1) -> exits 1 (GATE FAILED)
+python -m eval.ragops.run_suite --api http://localhost:8002 --chroma-host localhost --label bad-topk1 --gate-baseline eval/results/suite-baseline-20261128T154720Z.json
+
+# Passing candidate (RELEVANCE_FLOOR=0.55) -> exits 0 (GATE PASSED)
+python -m eval.ragops.run_suite --api http://localhost:8003 --chroma-host localhost --label cand-floor55 --gate-baseline eval/results/suite-baseline-20261128T154720Z.json
+```
+
+### Part D — Observability & Traceability
+```bash
+# Summarize trace log over a window
+python scripts/trace_summary.py --file traces/traces.jsonl
+
+# Rebuild exact context and prompt for one trace ID
+python scripts/trace_show.py 2fc2f210ca114892b191cc2a1421ab91 --file traces/traces.jsonl
+```
+
+### Part E — Drift & Coverage Checking
+```bash
+# Check live query coverage against eval/golden.jsonl (exits non-zero below 85%)
+python scripts/coverage.py --golden eval/golden.jsonl --queries eval/live_queries.jsonl --out eval/results/coverage-after.json
+```
+
+### Part F — Run on Kubernetes (Minikube)
+See [`k8s/README.md`](k8s/README.md) for the full fresh-cluster guide:
+```bash
+kubectl apply -k k8s/overlays/dev
+kubectl apply -f k8s/base/indexer-job.yaml
+kubectl apply -f k8s/eval-job.yaml
+kubectl rollout status deployment/api -n rahbar
+kubectl rollout undo deployment/api -n rahbar
+kubectl get all,pvc,configmap,cronjob,job -n rahbar
+kubectl top pods -n rahbar
+```
+
+---
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

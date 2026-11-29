@@ -1,0 +1,7 @@
+# Release gate thresholds (Assignment 03, C2). On Kubernetes this file is the ConfigMap `rahbar-gate`.
+max_recall5_drop: 0.02          # recall@5 may fall at most 2 points below the baseline
+max_ndcg5_drop: 0.03
+min_faithfulness: 0.55          # Tuned from baseline (0.619 with 3B judge)
+max_p95_latency_s: 15.0         # Tuned from baseline p95 (7.13s on CPU Ollama)
+min_abstention_correctness: baseline   # never worse than the baseline
+min_citation_validity: 0.95

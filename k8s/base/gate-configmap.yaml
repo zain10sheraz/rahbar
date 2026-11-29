@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rahbar-gate
+  namespace: rahbar
+  labels:
+    app.kubernetes.io/name: rahbar-gate
+data:
+  gate.yaml: |
+    max_recall5_drop: 0.02
+    max_ndcg5_drop: 0.03
+    min_faithfulness: 0.55
+    max_p95_latency_s: 15.0
+    min_abstention_correctness: baseline
+    min_citation_validity: 0.95

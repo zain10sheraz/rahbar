@@ -48,7 +48,7 @@ spec:
         - protocol: TCP
           port: 8080
 ---
-# 4. API Ingress: Allow traffic from Ingress controller and from UI pods on port 8000
+# 4. API Ingress: Allow traffic from Ingress controller, UI, and eval Job on port 8000
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -56,23 +56,18 @@ metadata:
   namespace: rahbar
 spec:
   podSelector:
-    matchLabels:
-      app.kubernetes.io/name: api
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: In
+        values: ["api", "api-candidate"]
   policyTypes:
     - Ingress
   ingress:
-    - from:
-        - podSelector:
-            matchLabels:
-              app.kubernetes.io/name: ui
-      ports:
-        - protocol: TCP
-          port: 8000
     - ports:
         - protocol: TCP
           port: 8000
 ---
-# 5. Chroma Ingress: Allow traffic ONLY from api and indexer on port 8000
+# 5. Chroma Ingress: Allow traffic ONLY from api, api-candidate, eval, and indexer on port 8000
 # Notice: UI pods are strictly disallowed from reaching Chroma
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -88,18 +83,15 @@ spec:
   ingress:
     - from:
         - podSelector:
-            matchLabels:
-              app.kubernetes.io/name: api
-        - podSelector:
             matchExpressions:
               - key: app.kubernetes.io/name
                 operator: In
-                values: ["indexer", "reindex"]
+                values: ["api", "api-candidate", "eval", "indexer", "reindex"]
       ports:
         - protocol: TCP
           port: 8000
 ---
-# 6. Redis Ingress: Allow traffic ONLY from api on port 6379
+# 6. Redis Ingress: Allow traffic ONLY from api and api-candidate on port 6379
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -114,8 +106,10 @@ spec:
   ingress:
     - from:
         - podSelector:
-            matchLabels:
-              app.kubernetes.io/name: api
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values: ["api", "api-candidate"]
       ports:
         - protocol: TCP
           port: 6379
@@ -128,8 +122,10 @@ metadata:
   namespace: rahbar
 spec:
   podSelector:
-    matchLabels:
-      app.kubernetes.io/name: api
+    matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: In
+        values: ["api", "api-candidate"]
   policyTypes:
     - Egress
   egress:
@@ -198,3 +194,34 @@ spec:
       ports:
         - protocol: TCP
           port: 11434
+---
+# 9. Eval Job Egress: Allow egress to API, API-candidate, Chroma, and Ollama/Hosted LLM
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-eval-egress
+  namespace: rahbar
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: eval
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values: ["api", "api-candidate", "chroma"]
+      ports:
+        - protocol: TCP
+          port: 8000
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+      ports:
+        - protocol: TCP
+          port: 11434
+        - protocol: TCP
+          port: 443
