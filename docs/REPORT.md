@@ -65,8 +65,8 @@
 
 | Member | Contributions |
 | --- | --- |
-| **Zain Sheraz** | Part A (`verify.py`, `ingest.py`, `store.py`, `make_batch_b.py`), Part B/C (`eval/ragops/` suite & gate), Part D (`trace.py`, `guardrail.py`, `prompt.py`, `trace_show.py`, `trace_summary.py`, `/metrics`). |
-| **Mannan Jaffery** | `verify.py` PDF footer fix, `eval/golden.jsonl` & `human_labels.json`, Part E (`scripts/coverage.py`, `live_queries.jsonl`, drift & coverage runs), Part F (`k8s/` PVC, `eval-job.yaml`, `gate-configmap.yaml`, `api-candidate.yaml`, `kubectl top` tuning, Minikube rollout/undo), `README.md` & Report. |
+| **Mannan Jaffery (24i-3038)** | `verify.py` PDF footer fix, `eval/golden.jsonl` & `human_labels.json`, Part E (`scripts/coverage.py`, `live_queries.jsonl`, drift & coverage runs), Part F (`k8s/` PVC, `eval-job.yaml`, `gate-configmap.yaml`, `api-candidate.yaml`, `kubectl top` tuning, Minikube rollout/undo), `README.md` & Report. |
+| **Zain Sheraz (24i-3115)** | Part A (`verify.py`, `ingest.py`, `store.py`, `make_batch_b.py`), Part B/C (`eval/ragops/` suite & gate), Part D (`trace.py`, `guardrail.py`, `prompt.py`, `trace_show.py`, `trace_summary.py`, `/metrics`). |
 
 **AI Statement:** Google Antigravity was used to assist with test execution, debugging (`verify.py` PDF footer fix, K8s `chroma` OOM diagnosis), writing `scripts/coverage.py` and `k8s/` manifests, and drafting documentation. All experiments, cluster deployments, and metric tables were executed and verified on our local Minikube cluster and committed to the repository.
 
